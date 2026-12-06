@@ -1120,3 +1120,42 @@ if __name__ == "__main__":
         print(f"浜田余芸大会: 開催={h.date_start}（{h.date_source}） "
               f"締切={h.deadline}（{h.deadline_source}）")
     sys.exit(0 if ok == len(fns) else 1)
+
+
+_TSUWANO_LIGHTING = """
+<p>殿町通りは11月21日（土）から、津和野駅は12月19日（土）から点灯スタートです。</p>
+<p><strong>【殿町通り】</strong><br>
+<strong>2026年11月21日(土) ～ 2027年2月28日(日)　18:00～22:00点灯</strong></p>
+<p><strong>【津和野駅】</strong><br>
+<strong>2026年12月19日(土) ～ 2027年2月28日(日)　18:00～22:00点灯</strong><br>
+<strong>※初日の12月19日は点灯式を実施いたします。</strong></p>
+<p><strong>【年越し点灯】</strong><br>
+<strong>両会場ともに　2026年12月31日(木)18:00 ～ 2027年1月1日(金)06:00　終夜点灯</strong></p>
+"""
+
+
+def test_tsuwano_venue_lighting_using_the_common_end():
+    got = extract_dates(_TSUWANO_LIGHTING, ref=date(2026, 11, 6), today=date(2026, 12, 5))
+    assert (got.date_start, got.date_end) == (date(2026, 11, 21), date(2027, 2, 28))
+    assert got.date_source == "本文「会場別の点灯期間」"
+    assert got.session_count is None
+    assert got.other_dates == 0
+
+
+def test_lighting_on_two_discrete_nights_does_not_create_a_range():
+    html = """
+    <p>【第1回】2026年12月5日(土)　18:00～22:00点灯</p>
+    <p>【第2回】2026年12月19日(土)　18:00～22:00点灯</p>
+    """
+    got = extract_dates(html, ref=date(2026, 11, 6), today=date(2026, 12, 5))
+    assert got.date_start == date(2026, 12, 5)
+    assert got.date_end is None
+
+
+def test_separate_lighting_ranges_do_not_become_one_period():
+    html = """
+    <p>【会場A】2026年12月5日(土) ～ 2026年12月6日(日)　18:00～22:00点灯</p>
+    <p>【会場B】2026年12月19日(土) ～ 2026年12月20日(日)　18:00～22:00点灯</p>
+    """
+    got = extract_dates(html, ref=date(2026, 11, 6), today=date(2026, 12, 5))
+    assert got.date_end is None

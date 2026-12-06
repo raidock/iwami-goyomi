@@ -507,6 +507,40 @@ def _bracket_sections(text: str) -> list[tuple[str, str]]:
     return out
 
 
+# 通常点灯の行の先頭にある、年を明記した日付範囲と時刻範囲だけを読む。
+# 1日だけの点灯式、離れた日程、年越しの臨時点灯を会期にしない。
+_LIGHTING_DATE = r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日"
+_LIGHTING_WEEKDAY = r"(?:\s*[（(][月火水木金土日][）)])?"
+_LIGHTING_RANGE = re.compile(
+    _LIGHTING_DATE + _LIGHTING_WEEKDAY + r"\s*[～〜]\s*"
+    + _LIGHTING_DATE + _LIGHTING_WEEKDAY
+    + r"\s*\d{1,2}[:：]\d{2}\s*[～〜]\s*\d{1,2}[:：]\d{2}\s*点灯"
+)
+
+
+def _venue_lighting_period(text: str) -> Optional[tuple[date, date]]:
+    """複数会場にまたがり、終了日が共通の連続した点灯期間。"""
+    windows = {}
+    for label, body in _bracket_sections(text):
+        match = _LIGHTING_RANGE.match(body)
+        if not match:
+            continue
+        try:
+            sy, sm, sd, ey, em, ed = map(int, match.groups())
+            first, last = date(sy, sm, sd), date(ey, em, ed)
+        except ValueError:
+            return None
+        if first >= last or label in windows:
+            return None
+        windows[label] = first, last
+    if len(windows) < 2:
+        return None
+    starts, ends = zip(*windows.values())
+    if len(set(ends)) != 1:
+        return None
+    return min(starts), ends[0]
+
+
 def _sections(soup: BeautifulSoup) -> list[tuple[str, str]]:
     """(見出し, その見出しに続く本文) の並びに分解する。"""
     heads = soup.find_all(["h2", "h3", "h4", "h5", "h6", "th", "dt", "strong", "b"])
@@ -682,6 +716,11 @@ def extract_dates(html: str, ref: Optional[date] = None,
 
     if got.date_start and got.deadline:
         return got
+
+    # 会場ごとの通常点灯が明記されていれば、時刻直前の最終日より期間を優先。
+    if not got.date_start and (lighting := _venue_lighting_period(plain)):
+        got.date_start, got.date_end = lighting
+        got.date_source = "本文「会場別の点灯期間」"
 
     # ---- 層2: 文脈語ベース（流し込みの本文用）--------------------------
     text = plain
