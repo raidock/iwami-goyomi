@@ -56,15 +56,17 @@ municipalities:
     municipality: 邑南町
     site: https://www.town.ohnan.lg.jp
     feed_url: https://www.town.ohnan.lg.jp/rss/10/list1.xml
-  # 津和野町（石見9市町の6つ目）。浜田市と同じCMSで、URLも /www/contents/… の型。
-  # **feed_url は必ず書くこと。** 自動発見はトップの <a> から
-  # `emergency.rdf`（緊急情報）を拾う。放置すると災害情報だけを集めるサイトになる。
-  # 実測（2026-08-01）: news.rdf は21件・掲載日あり・ノイズ率66%（入札案件が7件）。
-  # `?paged=N` は効かない（浜田市・江津市・益田市と同じ）ので feed_pages は書かない
+  # 津和野町（石見9市町の6つ目）。
+  # **2026-11-24 に町サイトが全面リニューアルし、RSSが無くなった。**
+  # 旧 `/www/rss/news.rdf` は200で「ページが見つかりません」のHTMLを返し、
+  # 11-24 から毎日0件だった（health が毎日落ちていた）。
+  # 新サイトの新着一覧は `/index.update.json` を JavaScript で読んで描いているので、
+  # その JSON を専用アダプター TsuwanoTownJSON で読む（main.py の ADAPTERS）。
+  # 旧サイト時代の実測（2026-08-01）: news.rdf は21件・ノイズ率66%（入札案件が7件）
   - key: tsuwano_town
     municipality: 津和野町
     site: https://www.town.tsuwano.lg.jp
-    feed_url: https://www.town.tsuwano.lg.jp/www/rss/news.rdf
+    feed_url: https://www.town.tsuwano.lg.jp/index.update.json
   # ドメインは oda。ohda ではない（www.city.ohda.lg.jp は名前解決できない）
   - key: oda_city
     municipality: 大田市

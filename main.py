@@ -35,6 +35,7 @@ from collector.review import ReviewQueue
 from collector.sources.base import DEFAULT_FETCH_DELAY_SEC, Pacer
 from collector.sources.municipal_rss import MunicipalRSS
 from collector.sources.oda_city import OdaCityRSS
+from collector.sources.tsuwano_town import TsuwanoTownJSON
 
 ROOT = pathlib.Path(__file__).parent
 
@@ -74,6 +75,9 @@ ADAPTERS = {
     # 大田市のフィードは掲載日を持たない（サイト全体の目次で pubDate が無い）。
     # 新着一覧HTMLから掲載日を補う。詳しくは collector/sources/oda_city.py
     "oda_city": OdaCityRSS,
+    # 津和野町は 2026-11-24 のリニューアルでRSSが無くなった。
+    # 新着一覧が読んでいる JSON を読む。詳しくは collector/sources/tsuwano_town.py
+    "tsuwano_town": TsuwanoTownJSON,
 }
 
 
