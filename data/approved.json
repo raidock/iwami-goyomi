@@ -14065,7 +14065,7 @@
     "score": 5,
     "reason": "開催・募集の明示 / 弱い手がかり: 開催",
     "source_trust": "high",
-    "date_source": "見出し「開催日：」",
+    "date_source": "タイトル冒頭",
     "deadline_source": "",
     "session_count": null,
     "other_dates": 0,
