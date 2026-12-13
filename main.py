@@ -8,7 +8,7 @@
   python main.py dedupe    # 重複をまとめる
   python main.py audit     # 情報源の在庫と突き合わせ、見ていない記事を出す（月1回）
   python main.py audit --check-links  # 公開中・手動掲載のリンク切れも確かめる（重いのでオプトイン）
-  python main.py health    # 情報源が生きているか確かめる
+  python main.py health    # 情報源が生きているか確かめる（0件が2日続いたら異常）
   python main.py status    # いまの状況を見る
 
 蚤の市だけを集める旧版は main_nomi.py に残してあります。
@@ -185,11 +185,12 @@ def cmd_collect(cfg: dict, queue: ReviewQueue, fetch_detail: bool = True,
         print("        サイト構造が変わった可能性があります。RSSのURLを確認してください。")
     out = ROOT / cfg.get("out_dir", "out")
     out.mkdir(parents=True, exist_ok=True)
-    import json as _json
     from datetime import datetime as _dt
-    (out / "health.json").write_text(_json.dumps(
-        {"checked_at": _dt.now().isoformat(timespec="seconds"), "per_source": health},
-        ensure_ascii=False, indent=2), encoding="utf-8")
+    from collector.health import write_health
+    # 0件が何日続いているかは前回の health.json から引き継ぐ。
+    # health は「2日続いたら」知らせる（collector/health.py, 2026-12-13）
+    write_health(out / "health.json", health, today_jst(),
+                 _dt.now().isoformat(timespec="seconds"))
 
     kept, dropped = [], 0
     kinds: dict[str, int] = {}
@@ -535,26 +536,39 @@ def find_broken_links(cfg: dict, queue: ReviewQueue, session=None) -> list[tuple
 
 
 def cmd_health(cfg: dict) -> int:
-    """情報源が生きているか確かめる。0件があれば異常終了する。
+    """情報源が生きているか確かめる。0件が2日続いた情報源があれば異常終了する。
 
     GitHub Actions の最後に置いておくと、壊れたときにメールが届く。
+    0件が1日だけなら様子見（△）で、通知はしない。相手サイトが一時的に
+    遅いだけの日に空振りの通知が届いていたため（collector/health.py, 2026-12-13）。
     """
     import json
+    from datetime import date as _date
+    from collector.health import ALERT_AFTER_DAYS, judge
     f = ROOT / cfg.get("out_dir", "out") / "health.json"
     if not f.exists():
         print("[警告] health.json がありません。先に collect を実行してください。")
         return 1
     d = json.loads(f.read_text("utf-8"))
     print(f"最終確認: {d['checked_at']}")
-    bad = []
+    checked_on = _date.fromisoformat(d.get("checked_on") or d["checked_at"][:10])
+    alert, watch = judge(d["per_source"], d.get("zero_since"), checked_on)
     for name, n in d["per_source"].items():
-        mark = "✓" if n else "✗"
-        print(f"  {mark} {name:14} {n}件")
-        if not n:
-            bad.append(name)
-    if bad:
-        print(f"\n[異常] {', '.join(bad)} が0件です。サイト構造の変更を疑ってください。")
+        if n:
+            mark, note = "✓", ""
+        elif name in alert:
+            mark, note = "✗", "（0件が続いています）"
+        else:
+            mark, note = "△", f"（0件{watch[name]}日目・様子見）"
+        print(f"  {mark} {name:14} {n}件{note}")
+    if alert:
+        print(f"\n[異常] {', '.join(alert)} が{ALERT_AFTER_DAYS}日以上続けて0件です。"
+              "サイト構造の変更を疑ってください。")
         return 1
+    if watch:
+        print(f"\n[様子見] {', '.join(watch)} が0件でした。相手サイトの一時的な不調の"
+              f"ことが多いので、{ALERT_AFTER_DAYS}日続いたら知らせます。")
+        return 0
     print("\nすべての情報源が生きています。")
     return 0
 

@@ -468,6 +468,7 @@ python tests/test_fetch_delay.py    # 取得間隔が情報源ごとに効くか
 python tests/test_oda_city.py       # 大田市の掲載日補完（フィードに日付が無い）
 python tests/test_skipped.py        # 除外記録（is_finished の永久除外・無駄な再取得の防止）
 python tests/test_story.py          # 読みもの（数を手書きしない・本文を載せない・「毎朝6時」が cron と合う）
+python tests/test_health.py         # 健康診断は0件が2日続いたときだけ落ちる（1日だけの不調で通知しない）
 ```
 
 ### テストの「今日」は固定する
