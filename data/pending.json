@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "title": "【注意喚起】浜田地区広域行政組合が開催した介護の入門的研修・生活支援担い手研修参加者の個人情報の流出について",
+    "prefecture": "島根県",
+    "date_start": null,
+    "date_end": null,
+    "url": "https://www.city.hamada.shimane.jp/www/contents/1797579034362/index.html",
+    "source": "hamada_city",
+    "raw_date_text": "",
+    "city": "浜田市",
+    "venue": null,
+    "distance_tier": null,
+    "description": "",
+    "published_at": "2026-12-18",
+    "deadline": null,
+    "category": "健康・福祉",
+    "tags": [
+      "高齢者向け"
+    ],
+    "organizer": null,
+    "organizer_type": "自治体",
+    "kind": "催し",
+    "status": "開催予定",
+    "review_state": "pending",
+    "score": 1,
+    "reason": "弱い手がかり: 開催",
+    "source_trust": "normal",
+    "date_source": "",
+    "deadline_source": "",
+    "session_count": null,
+    "other_dates": 0,
+    "uid": "d5f3fbc9ada2763202d35a33055e1ce9"
+  }
+]
