@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-20T23:59:09",
-  "checked_on": "2026-12-21",
+  "checked_at": "2026-12-22T02:27:42",
+  "checked_on": "2026-12-22",
   "per_source": {
-    "hamada_city": 73,
+    "hamada_city": 81,
     "gotsu_city": 100,
     "masuda_city": 20,
-    "ohnan_town": 67,
+    "ohnan_town": 68,
     "tsuwano_town": 9,
     "oda_city": 97,
     "hamanavi": 30,
     "gotsu_kanko": 12,
     "ohnan_kanko": 30,
-    "tsuwano_kanko": 20,
+    "tsuwano_kanko": 18,
     "kawamoto_kanko": 30,
-    "misato_kanko": 34,
+    "misato_kanko": 35,
     "oda_kanko": 11
   },
   "zero_since": {}
