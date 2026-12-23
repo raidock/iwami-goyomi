@@ -14807,5 +14807,38 @@
     "session_count": null,
     "other_dates": 0,
     "uid": "003547252a5bfbd7907c0feb8f4a78d5"
+  },
+  {
+    "title": "脱炭素経営ワークショップ 参加者募集中",
+    "prefecture": "島根県",
+    "date_start": "2027-01-13",
+    "date_end": null,
+    "url": "https://www.city.masuda.lg.jp/soshikikarasagasu/fukushikankyobu/kankyoeiseika/1_1/12996.html",
+    "source": "masuda_city",
+    "raw_date_text": "",
+    "city": "益田市",
+    "venue": null,
+    "distance_tier": null,
+    "description": "",
+    "published_at": "2026-12-23",
+    "deadline": null,
+    "category": "ビジネス・創業・補助金",
+    "tags": [
+      "要申込",
+      "事業者向け"
+    ],
+    "organizer": null,
+    "organizer_type": "自治体",
+    "kind": "催し",
+    "status": "開催予定",
+    "review_state": "approved",
+    "score": 7,
+    "reason": "開催・募集の明示 / イベント語: ワークショップ / 弱い手がかり: 募集",
+    "source_trust": "normal",
+    "date_source": "見出し「日時」",
+    "deadline_source": "",
+    "session_count": null,
+    "other_dates": 0,
+    "uid": "55135c2de14d333244da5bd42fd2e5a9"
   }
 ]
