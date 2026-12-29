@@ -14995,5 +14995,37 @@
     "session_count": null,
     "other_dates": 0,
     "uid": "37d5f26505e9955ec3b56c16e497a0c9"
+  },
+  {
+    "title": "（R9.1/31（日）開催）ケガをしないためのコンディショントレーニング講習会が開催されます",
+    "prefecture": "島根県",
+    "date_start": "2027-01-31",
+    "date_end": null,
+    "url": "https://www.city.oda.lg.jp/update_info/11657",
+    "source": "oda_city",
+    "raw_date_text": "",
+    "city": "大田市",
+    "venue": null,
+    "distance_tier": null,
+    "description": "ケガをしないためのコンディショントレーニング講習会～球技の選手におけるけが予防～が開催されます。\n（申込受付期間：令和８年１２月２３日（水）～令和９年１月２７日（水））",
+    "published_at": "2026-09-28",
+    "deadline": null,
+    "category": "学び・講座",
+    "tags": [
+      "要申込"
+    ],
+    "organizer": null,
+    "organizer_type": "自治体",
+    "kind": "催し",
+    "status": "開催予定",
+    "review_state": "approved",
+    "score": 7,
+    "reason": "開催・募集の明示 / イベント語: 講習 / 弱い手がかり: 開催",
+    "source_trust": "normal",
+    "date_source": "タイトル冒頭",
+    "deadline_source": "",
+    "session_count": null,
+    "other_dates": 0,
+    "uid": "70039f6b3969ebd3073bbdbaf28785fc"
   }
 ]
