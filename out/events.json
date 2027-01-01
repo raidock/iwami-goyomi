@@ -15135,7 +15135,7 @@
     "organizer": null,
     "organizer_type": null,
     "kind": "募集",
-    "status": "開催予定",
+    "status": "終了",
     "review_state": "approved",
     "score": 0,
     "reason": "手で追加した掲載（川本町公式はフィードに記事が0件で、HTML一覧アダプターは費用対効果が合わないと測定したため）",

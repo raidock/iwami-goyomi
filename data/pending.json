@@ -586,5 +586,38 @@
     "session_count": null,
     "other_dates": 0,
     "uid": "e116a0c000b0feeb2201f7dbd20f6624"
+  },
+  {
+    "title": "こども若者会議のメンバーを募集します",
+    "prefecture": "島根県",
+    "date_start": null,
+    "date_end": null,
+    "url": "https://www.city.hamada.shimane.jp/www/contents/1796259671459/index.html",
+    "source": "hamada_city",
+    "raw_date_text": "",
+    "city": "浜田市",
+    "venue": null,
+    "distance_tier": null,
+    "description": "",
+    "published_at": "2027-01-01",
+    "deadline": "2027-01-21",
+    "category": "子育て・教育",
+    "tags": [
+      "要申込",
+      "子ども向け"
+    ],
+    "organizer": null,
+    "organizer_type": "自治体",
+    "kind": "募集",
+    "status": "開催予定",
+    "review_state": "pending",
+    "score": 1,
+    "reason": "弱い手がかり: 募集",
+    "source_trust": "normal",
+    "date_source": "",
+    "deadline_source": "見出し「募集締切」",
+    "session_count": null,
+    "other_dates": 0,
+    "uid": "b886e125e17007450394e53c47f07c61"
   }
 ]

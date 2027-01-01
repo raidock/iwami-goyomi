@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-31T01:23:29",
-  "checked_on": "2026-12-31",
+  "checked_at": "2027-01-01T01:43:42",
+  "checked_on": "2027-01-01",
   "per_source": {
-    "hamada_city": 83,
+    "hamada_city": 85,
     "gotsu_city": 100,
     "masuda_city": 20,
-    "ohnan_town": 75,
+    "ohnan_town": 74,
     "tsuwano_town": 10,
     "oda_city": 97,
     "hamanavi": 30,
